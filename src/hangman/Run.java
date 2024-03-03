@@ -1,9 +1,11 @@
 package hangman;
 
+import javax.swing.*;
+
 public class Run {
 
 	public static void main(String[] args) {
-		MainWindow frame = new MainWindow();
+		new MainWindow();
 	}
 
 }
