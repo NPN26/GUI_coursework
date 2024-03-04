@@ -13,15 +13,21 @@ import javax.swing.JPanel;
 
 public class MainWindow extends JFrame{
 	HealthPanel HP;
+	WordPanel word;
 	public MainWindow() {
 		// Introduction
 		JPanel p1 = new JPanel();
     	JLabel l1 = new JLabel("Welcome to the Game");
     	p1.add(l1);
-    	    
+    	add(p1); 
+    	
+    	// Health Panel
 		HP = new HealthPanel();
-		add(p1);
         add(HP);
+        
+        // Word Panel
+        word = new WordPanel();
+        add(word);
         
 		
 		setLayout (new GridLayout(4,1));

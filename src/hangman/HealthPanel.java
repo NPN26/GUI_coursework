@@ -37,7 +37,7 @@ public class HealthPanel extends JPanel{
 				difficultyComboBox.setVisible(false);
 				b1.setVisible(false);
 				
-				//Gets the selected Difficulty from Combobox
+				// Gets the selected Difficulty from Combobox
 				String difficultySelected = difficultyComboBox.getItemAt(difficultyComboBox.getSelectedIndex());
 				
 				// Sets the max number of guesses based on difficulty chosen
@@ -75,7 +75,7 @@ public class HealthPanel extends JPanel{
         }
     }
     
-    // method to remove 1 HP
+    // Method to remove 1 HP
     public boolean removeHP() {
     	// To check if player doesn't have HP
     	if(incorrectGuesses < maxIncorrectGuesses) {
