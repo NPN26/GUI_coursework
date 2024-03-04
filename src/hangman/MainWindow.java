@@ -14,16 +14,17 @@ import javax.swing.JPanel;
 public class MainWindow extends JFrame{
 	HealthPanel HP;
 	public MainWindow() {
+		// Introduction
 		JPanel p1 = new JPanel();
     	JLabel l1 = new JLabel("Welcome to the Game");
     	p1.add(l1);
-    	setLayout (new GridLayout(4,1));    
+    	    
 		HP = new HealthPanel();
 		add(p1);
         add(HP);
+        
 		
-		
-		
+		setLayout (new GridLayout(4,1));
 		//setLayout (new BoxLayout(this, BoxLayout.PAGE_AXIS));
 		setSize(1000, 750);
 		setTitle("HangMan");
