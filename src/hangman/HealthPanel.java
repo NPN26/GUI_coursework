@@ -13,22 +13,31 @@ import javax.swing.JPanel;
 
 public class HealthPanel extends JPanel{
 	private int maxIncorrectGuesses;
+	// Health Points or HP
     private int HP;
     private JLabel[] lifeLabels;
     
     public HealthPanel(int maxIncorrectGusses) {
     	this.maxIncorrectGuesses = maxIncorrectGusses;
+    	
+    	// Health Points or HP
     	this.HP = maxIncorrectGuesses;
+    	
     	// Assigns the size of the array
     	this.lifeLabels = new JLabel[maxIncorrectGuesses];
     	
     	// Create the HP based on count
         for (int i = 0; i < maxIncorrectGusses; i++) {
             this.lifeLabels[i] = new JLabel("❤"); 
+            
+            // Label font size and family
             this.lifeLabels[i].setFont(new Font("SansSerif", Font.PLAIN, 48));
             
             // Green color to indicate 
             this.lifeLabels[i].setForeground(Color.GREEN);
+            
+            // Adds the HP Labels into the Panel
+            
             add(this.lifeLabels[i]);
         }
     	
@@ -37,14 +46,17 @@ public class HealthPanel extends JPanel{
     
     // Method to remove 1 HP
     public boolean removeHP() {
-    	// To check if player doesn't have HP
+    	// To check if player ran out of HP
     	if(HP > 0) {
     		// Sets the color red
-    		System.out.println("Removing HP");
     		lifeLabels[HP-1].setForeground(Color.RED);
+    		
             HP--;
+            
+            // returns true if HP remains
             return HP>0;
     	}
+    	// Returns false to indicate out of lives
     	return false;
     }
 }

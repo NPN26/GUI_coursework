@@ -30,6 +30,7 @@ public class MainWindow extends JFrame{
     	HP = new HealthPanel(7);
         add(HP);
         
+        // gets a Lists of Words
         fileIO = new FileIO();
         
         // Load the word into Program
@@ -42,14 +43,14 @@ public class MainWindow extends JFrame{
         wordPanel = new WordPanel(word);
         add(wordPanel);
         
+        // Letter buttons Panel
         buttonPanel = new ButtonPanel(wordPanel,HP);
         add(buttonPanel);
-        
-		
-		
 		
 		// Box layout not working
 		//setLayout (new BoxLayout(this, BoxLayout.PAGE_AXIS));
+        
+        // Frame
 		setSize(1000, 750);
 		setTitle("HangMan");
 		setVisible(true);
