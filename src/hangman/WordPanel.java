@@ -6,18 +6,12 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 public class WordPanel extends JPanel{
-	FileIO fileIO = new FileIO();
+	HealthPanel HP;
 	private char[] wordChar;
 	private JLabel[] letterLabels;
 	
 	
-	public WordPanel() {
-		// Load the word into Program
-		fileIO.loadWords();
-		
-		// Get a random word
-		String word = fileIO.getWord();
-		
+	public WordPanel(String word) {
 		// Store it into an array
 		wordChar = word.toCharArray();
 		
@@ -34,25 +28,27 @@ public class WordPanel extends JPanel{
 		
 	}
 	
-	public boolean guess(char letter) {
+	public WordPanel() {
+		// TODO Auto-generated constructor stub
+	}
+
+	public boolean guess(String letter) {
 		boolean containsLetter = false;
 		for (int i = 0; i < wordChar.length; i++) {
-			if(wordChar[i] == letter) {
+			if(String.valueOf(wordChar[i]).equalsIgnoreCase(letter)) {
 				letterLabels[i].setText(String.valueOf(letter));
 				containsLetter = true;
 			}
 		}
+		System.out.println("guess?" + containsLetter);
 		
 		return containsLetter;
 	}
 	
 	public boolean wordGuessed() {
-		boolean isWordGuessed = false;
+		boolean isWordGuessed = true;
 		for (JLabel i: letterLabels) {
 			if(i.getText().equalsIgnoreCase("_")) {
-				isWordGuessed = true;
-			}
-			else {
 				isWordGuessed = false;
 				break;
 			}

@@ -13,77 +13,38 @@ import javax.swing.JPanel;
 
 public class HealthPanel extends JPanel{
 	private int maxIncorrectGuesses;
-    private int incorrectGuesses;
+    private int HP;
     private JLabel[] lifeLabels;
     
-    public HealthPanel() {
-    	// Text for Game Difficulty
-    	JLabel difficultyLabel = new JLabel("Game Difficulty: ");
-    	add(difficultyLabel);
+    public HealthPanel(int maxIncorrectGusses) {
+    	this.maxIncorrectGuesses = maxIncorrectGusses;
+    	this.HP = maxIncorrectGuesses;
+    	// Assigns the size of the array
+    	this.lifeLabels = new JLabel[maxIncorrectGuesses];
     	
-    	// Option to Select the Difficulty
-    	String difficulty[] = {"Easy","Medium","Hard"};
-    	JComboBox<String> difficultyComboBox = new JComboBox<String>(difficulty);    
-    	add(difficultyComboBox);
-    	
-    	JButton b1 = new JButton("Submit");
-    	add(b1);
-    	b1.addActionListener(new ActionListener() {
-			
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				// Makes them disappear
-				difficultyLabel.setVisible(false);
-				difficultyComboBox.setVisible(false);
-				b1.setVisible(false);
-				
-				// Gets the selected Difficulty from Combobox
-				String difficultySelected = difficultyComboBox.getItemAt(difficultyComboBox.getSelectedIndex());
-				
-				// Sets the max number of guesses based on difficulty chosen
-				if(difficultySelected.equalsIgnoreCase("Easy")) {
-					maxIncorrectGuesses = 10;
-				}
-				else if(difficultySelected.equalsIgnoreCase("Medium")) {
-					maxIncorrectGuesses = 7;
-				}
-				else if(difficultySelected.equalsIgnoreCase("Hard")) {
-					maxIncorrectGuesses = 5;
-				}
-				
-				// Create the HP bar
-				startHP(maxIncorrectGuesses);
-			}
-		});
+    	// Create the HP based on count
+        for (int i = 0; i < maxIncorrectGusses; i++) {
+            this.lifeLabels[i] = new JLabel("❤"); 
+            this.lifeLabels[i].setFont(new Font("SansSerif", Font.PLAIN, 48));
+            
+            // Green color to indicate 
+            this.lifeLabels[i].setForeground(Color.GREEN);
+            add(this.lifeLabels[i]);
+        }
     	
     	
 	}
     
-    // Method to create the HP bar
-    private void startHP(int maxIncorrectGuesses) {
-    	// Assigns the size of the array
-    	lifeLabels = new JLabel[maxIncorrectGuesses];
-    	
-    	// Create the HP based on count
-        for (int i = 0; i < maxIncorrectGuesses; i++) {
-            lifeLabels[i] = new JLabel("❤"); 
-            lifeLabels[i].setFont(new Font("SansSerif", Font.PLAIN, 48));
-            
-            // Green color to indicate 
-            lifeLabels[i].setForeground(Color.GREEN);
-            add(lifeLabels[i]);
-        }
-    }
-    
     // Method to remove 1 HP
     public boolean removeHP() {
     	// To check if player doesn't have HP
-    	if(incorrectGuesses < maxIncorrectGuesses) {
+    	if(HP > 0) {
     		// Sets the color red
-    		lifeLabels[incorrectGuesses].setForeground(Color.RED);
-            incorrectGuesses++;
-            return incorrectGuesses == maxIncorrectGuesses;
+    		System.out.println("Removing HP");
+    		lifeLabels[HP-1].setForeground(Color.RED);
+            HP--;
+            return HP>0;
     	}
-    	return true;
+    	return false;
     }
 }

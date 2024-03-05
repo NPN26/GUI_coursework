@@ -1,6 +1,7 @@
 package hangman;
 
 import java.awt.FlowLayout;
+import java.awt.Font;
 import java.awt.GridLayout;
 
 import javax.swing.BoxLayout;
@@ -13,24 +14,41 @@ import javax.swing.JPanel;
 
 public class MainWindow extends JFrame{
 	HealthPanel HP;
-	WordPanel word;
+	FileIO fileIO;
+	WordPanel wordPanel;
+	ButtonPanel buttonPanel;
 	public MainWindow() {
+		setLayout (new GridLayout(4,1));
 		// Introduction
 		JPanel p1 = new JPanel();
     	JLabel l1 = new JLabel("Welcome to the Game");
+    	l1.setFont(new Font("SansSerif", Font.PLAIN, 32));
     	p1.add(l1);
     	add(p1); 
     	
     	// Health Panel
-		HP = new HealthPanel();
+    	HP = new HealthPanel(7);
         add(HP);
         
+        fileIO = new FileIO();
+        
+        // Load the word into Program
+     	fileIO.loadWords();
+     		
+     	// Get a random word
+     	String word = fileIO.getWord();
+        
         // Word Panel
-        word = new WordPanel();
-        add(word);
+        wordPanel = new WordPanel(word);
+        add(wordPanel);
+        
+        buttonPanel = new ButtonPanel(wordPanel,HP);
+        add(buttonPanel);
         
 		
-		setLayout (new GridLayout(4,1));
+		
+		
+		// Box layout not working
 		//setLayout (new BoxLayout(this, BoxLayout.PAGE_AXIS));
 		setSize(1000, 750);
 		setTitle("HangMan");
