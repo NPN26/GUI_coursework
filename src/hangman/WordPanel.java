@@ -7,11 +7,14 @@ import javax.swing.JPanel;
 
 public class WordPanel extends JPanel{
 	HealthPanel HP;
+	private String word;
 	private char[] wordChar;
 	private JLabel[] letterLabels;
 	
 	
 	public WordPanel(String word) {
+		this.word = word;
+		
 		// Store it into an array
 		wordChar = word.toCharArray();
 		
@@ -75,5 +78,9 @@ public class WordPanel extends JPanel{
 		
 		// Returns the if the whole word is guessed
 		return isWordGuessed;
+	}
+
+	public String getWord() {
+		return word;
 	}
 }

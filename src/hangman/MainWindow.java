@@ -36,28 +36,34 @@ public class MainWindow extends JFrame{
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-					HP = new HealthPanel(7);
-			        add(HP);
+				// Checks and deletes the Panels if it already exists
+				if(!(HP== null)) {
+					remove(HP);
+					remove(wordPanel);
+					remove(buttonPanel);
+				}
+				HP = new HealthPanel(7);
+		        add(HP);
 			        
-			        // gets a Lists of Words
-			        fileIO = new FileIO();
+		        // gets a Lists of Words
+		        fileIO = new FileIO();
 			        
-			        // Load the word into Program
-			     	fileIO.loadWords();
+		        // Load the word into Program
+		     	fileIO.loadWords();
 			     		
-			     	// Get a random word
-			     	String word = fileIO.getWord();
+		     	// Get a random word
+		     	String word = fileIO.getWord();
 			        
-			        // Word Panel
-			        wordPanel = new WordPanel(word);
-			        add(wordPanel);
+		        // Word Panel
+		        wordPanel = new WordPanel(word);
+		        add(wordPanel);
 			        
-			        // Letter buttons Panel
-			        buttonPanel = new ButtonPanel(wordPanel,HP);
-			        add(buttonPanel);
+		        // Letter buttons Panel
+		        buttonPanel = new ButtonPanel(wordPanel,HP);
+		        add(buttonPanel);
 			        
 			        
-		            revalidate();
+		        revalidate();
 			}
 		});
         

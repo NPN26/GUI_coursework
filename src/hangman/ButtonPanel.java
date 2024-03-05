@@ -7,6 +7,7 @@ import java.beans.PropertyChangeListener;
 import javax.swing.Action;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 public class ButtonPanel extends JPanel {
@@ -27,10 +28,23 @@ public class ButtonPanel extends JPanel {
 					// Gets the Buttons text
 					String character = sourceButton.getText();
 					
+					boolean isHPAvailable = true;
+					
 					// Checks if the letter is in the word
 					if(!word.guess(character)) {
 						// Removes an HP if the guessed letter is not in the word
-						healthPanel.removeHP();
+						isHPAvailable = healthPanel.removeHP();
+					}
+					
+					// Checks if player is out lives
+					if(!isHPAvailable) {
+						// Displays a message informing the Word
+						JOptionPane.showMessageDialog(word, "Oh no, You ran out of lives. The word was : " + word.getWord());
+						
+						// Sets all the panels invisible
+						healthPanel.setVisible(false);
+						word.setVisible(false);
+						setVisible(false);
 					}
 					
 					// Disables the button to indicate it is already pressed

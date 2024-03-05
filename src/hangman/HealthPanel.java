@@ -51,9 +51,10 @@ public class HealthPanel extends JPanel{
     		// Sets the color red
     		lifeLabels[HP-1].setForeground(Color.RED);
     		
+    		// Reduces the HP
             HP--;
             
-            // returns true if HP remains
+            // Returns true if lives are available
             return HP>0;
     	}
     	// Returns false to indicate out of lives
