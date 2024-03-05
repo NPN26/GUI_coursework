@@ -46,6 +46,15 @@ public class ButtonPanel extends JPanel {
 						word.setVisible(false);
 						setVisible(false);
 					}
+					else if(word.wordGuessed()) {
+						// Displays a message informing the Word
+						JOptionPane.showMessageDialog(word, "Congrats you found the word. The word was : " + word.getWord());
+						
+						// Sets all the panels invisible
+						healthPanel.setVisible(false);
+						word.setVisible(false);
+						setVisible(false);
+					}
 					
 					// Disables the button to indicate it is already pressed
 					sourceButton.setEnabled(false);
@@ -54,5 +63,5 @@ public class ButtonPanel extends JPanel {
 			// Adds the buttons into the Panel
 			add(letterButtons[i]);
 		}
-	} 
+	}
 }

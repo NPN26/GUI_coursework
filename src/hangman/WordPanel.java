@@ -53,7 +53,7 @@ public class WordPanel extends JPanel{
 				containsLetter = true;
 			}
 		}
-		// Returns if the gussed letter is in the word
+		// Returns if the guessed letter is in the word
 		return containsLetter;
 	}
 	
