@@ -37,7 +37,6 @@ public class HealthPanel extends JPanel{
             this.lifeLabels[i].setForeground(Color.GREEN);
             
             // Adds the HP Labels into the Panel
-            
             add(this.lifeLabels[i]);
         }
     	

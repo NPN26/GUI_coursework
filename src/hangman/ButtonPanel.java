@@ -13,8 +13,11 @@ import javax.swing.JPanel;
 public class ButtonPanel extends JPanel {
 	private JButton[] letterButtons = new JButton[26];
 	private char[] alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".toCharArray();
+	GameOverListener listener;
 	
-	public ButtonPanel(WordPanel word, HealthPanel healthPanel) {
+	public ButtonPanel(WordPanel word, HealthPanel healthPanel, GameOverListener listeners) {
+		this.listener = listeners;
+		
 		for(int i = 0; i <26; ++i) {
 			letterButtons[i]= new JButton(String.valueOf(alphabet[i]));
 			
@@ -36,24 +39,9 @@ public class ButtonPanel extends JPanel {
 						isHPAvailable = healthPanel.removeHP();
 					}
 					
-					// Checks if player is out lives
-					if(!isHPAvailable) {
-						// Displays a message informing the Word
-						JOptionPane.showMessageDialog(word, "Oh no, You ran out of lives. The word was : " + word.getWord());
-						
-						// Sets all the panels invisible
-						healthPanel.setVisible(false);
-						word.setVisible(false);
-						setVisible(false);
-					}
-					else if(word.wordGuessed()) {
-						// Displays a message informing the Word
-						JOptionPane.showMessageDialog(word, "Congrats you found the word. The word was : " + word.getWord());
-						
-						// Sets all the panels invisible
-						healthPanel.setVisible(false);
-						word.setVisible(false);
-						setVisible(false);
+					// Checks if player is out lives or guessed the Word
+					if(!isHPAvailable || word.wordGuessed()) {
+						listener.gameOver(true);
 					}
 					
 					// Disables the button to indicate it is already pressed
