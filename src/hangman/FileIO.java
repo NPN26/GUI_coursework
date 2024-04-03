@@ -23,7 +23,6 @@ public class FileIO extends ArrayList<String> {
 				word = reader.readLine();
 			}
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 	}
@@ -31,11 +30,7 @@ public class FileIO extends ArrayList<String> {
 	public String getWord() {
 		// Gets a random number in the range of the index
 		int index = random.nextInt(0,size()-1);
-		
-		// Gets the word at that random index
 		String word = get(index);
-		
-		// Returns the word
 		return word;
 	}
 }

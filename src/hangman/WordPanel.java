@@ -11,7 +11,7 @@ public class WordPanel extends JPanel{
 	private char[] wordChar;
 	private JLabel[] letterLabels;
 	
-	
+	// Constructor
 	public WordPanel(String word) {
 		this.word = word;
 		
@@ -23,21 +23,15 @@ public class WordPanel extends JPanel{
 		
 		// Create the underscores
 		for (int i = 0; i < wordChar.length; i++) {
-			// Sets label as underscore
 			letterLabels[i] = new JLabel("_");
-			
-			// Sets font size and family
 			letterLabels[i].setFont(new Font("SansSerif", Font.PLAIN, 48));
 			
-			
-			// Adds the Labels into the Panel
 			add(letterLabels[i]);
 		}
 	}
 
-	// method to check if the the guessed letter exists in the word
+	// Method to check if the the guessed letter exists in the word
 	public boolean guess(String letter) {
-		// Sets default as false
 		boolean containsLetter = false;
 		
 		// Goes through each letter in the word
@@ -53,14 +47,11 @@ public class WordPanel extends JPanel{
 				containsLetter = true;
 			}
 		}
-		// Returns if the guessed letter is in the word
 		return containsLetter;
 	}
 	
 	// Method to check if the whole word is guessed
 	public boolean wordGuessed() {
-		
-		// Sets default as true
 		boolean isWordGuessed = true;
 		
 		// Goes through each label to check if it contains "_"
@@ -75,8 +66,6 @@ public class WordPanel extends JPanel{
 				break;
 			}
 		}
-		
-		// Returns the if the whole word is guessed
 		return isWordGuessed;
 	}
 

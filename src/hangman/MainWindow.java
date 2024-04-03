@@ -1,15 +1,7 @@
 package hangman;
 
-import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-
-import javax.swing.BoxLayout;
-import javax.swing.JButton;
-import javax.swing.BoxLayout;
-import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -21,6 +13,8 @@ public class MainWindow extends JFrame implements GameOverListener{
 	WordPanel wordPanel;
 	ButtonPanel buttonPanel;
 	GameOverListener gameOverListener;
+	
+	// Constructors
 	public MainWindow() {
 		setLayout (new GridLayout(4,1));
 		
@@ -53,15 +47,14 @@ public class MainWindow extends JFrame implements GameOverListener{
 			remove(buttonPanel);
 		}
 		
+		// Health Panel
 		healthPanel = new HealthPanel(difficultySelection());
         add(healthPanel);
 	        
         // gets a Lists of Words
         fileIO = new FileIO();
-	        
-        // Load the word into Program
      	fileIO.loadWords();
-	     		
+	     
      	// Get a random word
      	String word = fileIO.getWord();
 	        
